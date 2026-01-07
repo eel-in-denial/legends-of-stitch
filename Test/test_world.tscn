@@ -1,9 +1,16 @@
-[gd_scene load_steps=3 format=3 uid="uid://bvxw87pv25s0f"]
+[gd_scene load_steps=4 format=3 uid="uid://bvxw87pv25s0f"]
 
-[ext_resource type="PackedScene" uid="uid://dtfipy2eli11m" path="res://Player/player.tscn" id="1_u7dqb"]
-[ext_resource type="Script" uid="uid://bankxj62k6fxg" path="res://Player/player.gd" id="2_451im"]
+[ext_resource type="Texture2D" uid="uid://bqmjxj0s8u7ub" path="res://Test/IMG_4109.JPG" id="1_451im"]
+[ext_resource type="PackedScene" uid="uid://dtfipy2eli11m" path="res://player/player.tscn" id="1_u7dqb"]
+[ext_resource type="Script" uid="uid://bankxj62k6fxg" path="res://player/player.gd" id="2_451im"]
 
 [node name="Test World" type="Node2D"]
 
+[node name="Img4109" type="Sprite2D" parent="."]
+position = Vector2(1349.126, 1016.5)
+scale = Vector2(28.077414, 10.682844)
+texture = ExtResource("1_451im")
+
 [node name="Player" parent="." instance=ExtResource("1_u7dqb")]
+position = Vector2(996, 572)
 script = ExtResource("2_451im")

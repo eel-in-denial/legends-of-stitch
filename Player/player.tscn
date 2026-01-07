@@ -1,12 +1,27 @@
-[gd_scene load_steps=2 format=3 uid="uid://dtfipy2eli11m"]
+[gd_scene load_steps=6 format=3 uid="uid://dtfipy2eli11m"]
+
+[ext_resource type="Texture2D" uid="uid://cs13h0pkcqsp" path="res://Test/Sansundertale.webp" id="1_l8h54"]
+[ext_resource type="Script" uid="uid://bankxj62k6fxg" path="res://player/player.gd" id="1_rkbax"]
+[ext_resource type="PackedScene" uid="uid://cmshhg47k7v06" path="res://components/character_components/health_component/health_component.tscn" id="4_qjkh3"]
+[ext_resource type="PackedScene" uid="uid://bi46c5cqtyguo" path="res://components/character_components/velocity_component/velocity_component.tscn" id="5_g6k8r"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hvfyp"]
-radius = 41.0
-height = 110.0
+radius = 60.0
+height = 176.0
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("velocity_component")]
+script = ExtResource("1_rkbax")
+velocity_component = NodePath("VelocityComponent")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-6.5, -3.5)
+scale = Vector2(0.22203392, 0.23600003)
+texture = ExtResource("1_l8h54")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CapsuleShape2D_hvfyp")
+
+[node name="HealthComponent" parent="." instance=ExtResource("4_qjkh3")]
+
+[node name="VelocityComponent" parent="." node_paths=PackedStringArray("character") instance=ExtResource("5_g6k8r")]
+character = NodePath("..")

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bi46c5cqtyguo"]
+
+[ext_resource type="Script" uid="uid://1ww5oog3c6ne" path="res://components/character_components/velocity_component/velocity_component.gd" id="1_ww71k"]
+
+[node name="VelocityComponent" type="Node"]
+script = ExtResource("1_ww71k")
